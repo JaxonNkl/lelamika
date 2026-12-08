@@ -18,17 +18,30 @@
 }
 
 .shutter-blade {
+  transform-box: view-box;
   transform-origin: 78px 50px;
-  transform: rotate(45deg);
+  --iris-rest: -57deg;
+  --iris-open-stop: -59.5deg;
+  --iris-close-stop: 1.6deg;
+  transform: rotate(var(--iris-rest));
+}
+
+.shutter-drive {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+  --iris-rest: -9deg;
+  --iris-open-stop: -9.5deg;
+  --iris-close-stop: .4deg;
+  transform: rotate(var(--iris-rest));
 }
 
 .shutter-out .shutter-screen {
   visibility: visible;
   pointer-events: auto;
-  animation: shutter-cover 200ms ease-out both;
+  animation: shutter-cover 170ms ease-out both;
 }
 
-.shutter-out .shutter-blade {
+.shutter-out :is(.shutter-blade, .shutter-drive) {
   animation: shutter-close 530ms both;
 }
 
@@ -38,7 +51,7 @@
   animation: shutter-uncover 510ms both;
 }
 
-.shutter-in .shutter-blade {
+.shutter-in :is(.shutter-blade, .shutter-drive) {
   animation: shutter-open 510ms both;
 }
 
@@ -50,20 +63,29 @@
   to { opacity: 1; }
 }
 
+/* All leaves share the drive ring's timing and pivot on their own mounts. */
 @keyframes shutter-close {
-  0%, 29% {
-    transform: rotate(45deg);
-    animation-timing-function: cubic-bezier(.55, .02, .38, 1);
+  0%, 31% {
+    transform: rotate(var(--iris-rest));
+    animation-timing-function: cubic-bezier(.56, .04, .73, .74);
   }
-  83%, 100% { transform: rotate(0deg); }
+  66% {
+    transform: rotate(var(--iris-close-stop));
+    animation-timing-function: cubic-bezier(.22, .75, .26, 1);
+  }
+  78%, 100% { transform: rotate(0deg); }
 }
 
 @keyframes shutter-open {
-  0%, 10% {
+  0%, 9% {
     transform: rotate(0deg);
-    animation-timing-function: cubic-bezier(.3, .03, .23, 1);
+    animation-timing-function: cubic-bezier(.28, .02, .24, 1);
   }
-  76%, 100% { transform: rotate(45deg); }
+  53% {
+    transform: rotate(var(--iris-open-stop));
+    animation-timing-function: cubic-bezier(.2, .69, .34, 1);
+  }
+  66%, 100% { transform: rotate(var(--iris-rest)); }
 }
 
 @keyframes shutter-uncover {

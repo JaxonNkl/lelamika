@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="./shutter.css">
+  <link rel="stylesheet" href="./shutter.css?v=2">
   <script>
     try {
       const key = "lelamika:preview:shutter";
@@ -33,22 +33,25 @@
   <div class="shutter-screen" aria-hidden="true">
     <svg viewBox="0 0 100 100" focusable="false">
       <defs>
-        <linearGradient id="shutter-ring" x2=".72" y2="1">
+        <linearGradient id="shutter-ring" x2="72%" y2="100%">
           <stop stop-color="#d7ccc0"/><stop offset=".27" stop-color="#746b62"/>
           <stop offset=".55" stop-color="#332e2a"/><stop offset=".78" stop-color="#8d8175"/>
           <stop offset="1" stop-color="#49413b"/>
         </linearGradient>
-        <linearGradient id="shutter-steel" x2=".75" y2="1">
+        <linearGradient id="shutter-steel" x2="75%" y2="100%">
           <stop stop-color="#7c7973"/><stop offset=".25" stop-color="#565451"/>
           <stop offset=".67" stop-color="#353431"/><stop offset="1" stop-color="#252320"/>
         </linearGradient>
-        <radialGradient id="shutter-glass" cx=".43" cy=".38" r=".65">
+        <radialGradient id="shutter-glass" cx="43%" cy="38%" r="65%">
           <stop stop-color="#463c38"/><stop offset=".46" stop-color="#211e20"/>
           <stop offset="1" stop-color="#111012"/>
         </radialGradient>
         <clipPath id="shutter-chamber"><circle cx="50" cy="50" r="39"/></clipPath>
-        <path id="shutter-leaf" d="M49 48 Q66 34 82 24 L96 49 Q90 68 72 80 Q55 64 49 48Z"
-              fill="url(#shutter-steel)" stroke="#252320" stroke-width=".75"/>
+        <g id="shutter-leaf">
+          <path d="M47 49 Q61 43 69 31 L83 15 Q106 34 101 66 L82 88 Q60 76 47 49Z"
+                fill="url(#shutter-steel)" stroke="#211e1b" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M48 49 Q61 43 69 31" fill="none" stroke="#b3a99c" stroke-opacity=".5" stroke-width=".55"/>
+        </g>
       </defs>
       <circle cx="50" cy="50" r="47" fill="url(#shutter-ring)" stroke="#302a25"/>
       <circle cx="50" cy="50" r="44.5" fill="none" stroke="#ebdfd1" stroke-opacity=".5" stroke-width=".65"/>
@@ -78,6 +81,8 @@
         </g>
       </g>
       <circle cx="50" cy="50" r="39" fill="none" stroke="#191613" stroke-width="1.4"/>
+      <circle class="shutter-drive" cx="50" cy="50" r="40.5" pathLength="98"
+              fill="none" stroke="#a2988b" stroke-opacity=".72" stroke-width=".85" stroke-dasharray="1.6 12.4"/>
     </svg>
   </div>
   <a class="skip" href="#main">Przejdź do treści</a>
