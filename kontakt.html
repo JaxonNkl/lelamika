@@ -10,17 +10,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./layout.css?v=1">
+  <link rel="stylesheet" href="./transitions.css?v=2">
+  <meta name="robots" content="noindex, nofollow">
   <script src="./site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
   <header class="masthead" id="top">
-    <a class="wordmark" href="./index.html" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
+    <a class="wordmark" href="./" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
     <nav id="site-nav" aria-label="Menu główne">
-      <a href="./index.html">Start</a>
       <a href="./portfolio.html">Portfolio</a>
-      <a href="./o-lalemika.html">O lelamika</a>
+      <a href="./o-lelamika.html">O lelamika</a>
       <a href="./kontakt.html" class="nav-contact" aria-current="page">Kontakt</a>
     </nav>
   </header>
@@ -29,7 +31,7 @@
       <div class="wrap split">
         <div>
           <p class="eyebrow">Kontakt i rezerwacja</p>
-          <h1 id="contact-title">Opowiedz mi <em>swoją historię.</em></h1>
+          <h1 id="contact-title"><span class="ln"><span style="--i:0">Opowiedz mi <em>swoją historię.</em></span></span></h1>
           <p>Wybierz kolekcję, która jest Ci bliska, i napisz, jak wyobrażasz sobie swoją sesję.</p>
         </div>
         <form id="inquiry">
@@ -59,9 +61,9 @@
     </section>
   </main>
   <footer class="wrap footer">
-    <a class="wordmark" href="./index.html" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
+    <a class="wordmark" href="./" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
     <p>Prototyp strony fotograficznej · Zdjęcia poglądowe</p>
-    <nav aria-label="Menu w stopce"><a href="./portfolio.html">Portfolio</a><a href="./o-lalemika.html">O lelamika</a><a href="./kontakt.html">Kontakt</a></nav>
+    <nav aria-label="Menu w stopce"><a href="./portfolio.html">Portfolio</a><a href="./o-lelamika.html">O lelamika</a><a href="./kontakt.html">Kontakt</a></nav>
   </footer>
 
 </body>

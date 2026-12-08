@@ -1,5 +1,81 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#292522"><title>lelamika — Still developing</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&family=Caveat:wght@500&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}body{margin:0;background:#292522;color:#f0e6d8;font-family:Jost,Arial,sans-serif;min-height:100svh;display:grid;place-items:center;padding:26px 18px}main{width:min(1100px,100%);text-align:center}.logo{font:400 58px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-2px}.micro{font-size:10px;letter-spacing:.29em;color:#c7b6a5}.sheet{position:relative;margin:24px auto 18px;padding:22px 24px 30px;background:#e9deca;color:#46382e;box-shadow:0 22px 70px #120d0a99;transform:rotate(-.5deg);isolation:isolate}.sheet:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%237b6552' filter='url(%23n)' opacity='.3' d='M0 0h180v180H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}.sheethead{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.18em;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.shot{position:relative;background:#302a26;padding:9px 9px 20px;min-width:0;box-shadow:2px 4px 7px #493b2d44;opacity:0;animation:arrive .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--delay)}.shot img{width:100%;aspect-ratio:1.48;object-fit:cover;display:block;filter:saturate(.62) sepia(.12) contrast(.96)}.shot:nth-child(2n) img{filter:grayscale(1) sepia(.12)}.num{position:absolute;bottom:4px;left:10px;font:9px monospace;color:#d4ac76;letter-spacing:.1em}.mark{position:absolute;inset:5% 4% 12%;width:92%;height:83%;overflow:visible;pointer-events:none}.mark path{fill:none;stroke:#a92e36;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:500;stroke-dashoffset:500;animation:draw 1s ease-out forwards;animation-delay:calc(var(--delay) + 1.2s)}.note{position:absolute;right:1%;bottom:4%;font:500 clamp(15px,2.5vw,30px)/1 Caveat,cursive;color:#a92e36;background:#eadcc8ed;padding:2px 7px;transform:rotate(-8deg);opacity:0;animation:ink .5s forwards;animation-delay:calc(var(--delay) + 1.7s)}.chosen .mark path{stroke-width:2.4}.final{opacity:0;animation:ink 1s 6.8s forwards}.final h1{font:italic 400 clamp(36px,6vw,64px)/1 'Cormorant Garamond',Georgia,serif;margin:12px 0 8px}.final p{margin:0 0 12px;font-size:14px;font-weight:300;color:#d8c7b6}button{background:transparent;border:0;color:#c7b6a5;font:11px Jost,sans-serif;letter-spacing:.15em;padding:12px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}button:focus-visible{outline:1px solid white}@keyframes arrive{from{opacity:0;transform:translateY(18px) rotate(-3deg) scale(.96)}to{opacity:1;transform:none}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes ink{to{opacity:1}}@media(max-width:600px){body{padding:18px 12px}.logo{font-size:46px}.sheet{padding:12px 10px 16px;margin:16px 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.shot{padding:5px 5px 16px}.sheethead{font-size:8px}.num{font-size:7px}.final h1{font-size:39px}.note{font-size:18px}}@media(prefers-reduced-motion:reduce){.shot,.note,.final{animation:none;opacity:1}.mark path{animation:none;stroke-dashoffset:0}}
-</style></head><body><main><header><div class="logo">lelamika</div><div class="micro">PHOTOGRAPHY · WORK IN PROGRESS</div></header><section class="sheet" aria-label="A photographer's contact sheet with handwritten editing notes"><div class="sheethead"><span>CONTACT SHEET / 001</span><span>THE ART OF FEELING</span></div><div class="grid" id="grid"></div></section><section class="final"><h1>Still looking for the one.</h1><p>Some things are worth taking a little more time for.</p><div class="micro">COMING SOON · MADE WITH LOVE</div></section><button id="replay" type="button">↻ REPLAY THE CONTACT SHEET</button></main><script>
-const shots=[['womanhood.jpg','Portrait of a woman','Too perfect.','M 9 9 L 91 88 M 88 8 L 10 89'],['love.jpg','A couple together','Too posed.','M 8 50 Q 50 35 92 48 M 8 58 Q 50 42 92 55'],['family.jpg','A family portrait','More chaos, please.','M 12 12 L 88 88 M 90 10 L 10 90'],['intimate.jpg','An intimate artistic portrait','More feeling.','M 12 25 Q 48 5 84 20 Q 100 48 77 76 Q 40 98 12 68 Q 0 42 12 25'],['womanhood-2.jpg','A second portrait of a woman','Almost…','M 10 12 L 90 88'],['love-2.jpg','A romantic portrait of a couple','This feeling.','M 50 85 C 36 68 3 47 8 25 C 12 4 40 5 50 26 C 60 5 88 4 92 25 C 97 47 64 68 50 85']];const grid=document.querySelector('#grid');function play(){grid.replaceChildren();shots.forEach((s,i)=>{const d=document.createElement('article');d.className='shot'+(i===5?' chosen':'');d.style.setProperty('--delay',(i*.83)+'s');const img=document.createElement('img');img.src=s[0];img.alt=s[1];img.decoding='async';d.append(img);const n=document.createElement('span');n.className='num';n.textContent='LELAMIKA / '+String(i+1).padStart(2,'0');d.append(n);const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','mark');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',s[3]);svg.append(p);d.append(svg);const note=document.createElement('span');note.className='note';note.textContent=s[2];d.append(note);grid.append(d)});const f=document.querySelector('.final');f.style.animation='none';void f.offsetWidth;f.style.animation=''}play();document.querySelector('#replay').onclick=play;
-</script></body></html>
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="lelamika — portrety i bliskość. Sesje dla kobiet, par i rodzin oraz portrety intymne osób dorosłych.">
+  <meta name="theme-color" content="#f7f1e8">
+  <title>Sztuka czucia. | lelamika</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./layout.css?v=1">
+  <link rel="stylesheet" href="./transitions.css?v=2">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <header class="masthead" id="top">
+    <a class="wordmark" href="./" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav id="site-nav" aria-label="Menu główne">
+      <a href="./portfolio.html">Portfolio</a>
+      <a href="./o-lelamika.html">O lelamika</a>
+      <a href="./kontakt.html" class="nav-contact">Kontakt</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+  <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Portrety i bliskość</p>
+        <h1 id="hero-title"><span class="ln"><span style="--i:0">Sztuka</span></span><span class="ln"><span style="--i:1"><em>czucia.</em></span></span></h1>
+        <p>O tym, jak kochamy, jak jesteśmy razem i jak się zmieniamy.</p>
+        <a class="button" href="./portfolio.html">Zobacz portfolio</a>
+      </div>
+      <figure class="hero-image">
+        <img src="./hero.jpg" alt="Kobieta w kremowej lnianej bluzce spogląda przez ramię w popołudniowym świetle" fetchpriority="high">
+        <figcaption>Zdjęcie poglądowe</figcaption>
+      </figure>
+    </section>
+  <section class="steps wrap" aria-labelledby="steps-title">
+      <div class="section-intro">
+        <p class="eyebrow">Sesja</p>
+        <h2 id="steps-title">Jak to <em>wygląda.</em></h2>
+        <p>Bez pośpiechu i bez sztywnego pozowania. Wszystko ustalamy razem.</p>
+      </div>
+      <ol class="steps-list">
+        <li>
+          <h3>Rozmowa</h3>
+          <p>Zaczynamy od rozmowy o tym, co jest Ci bliskie: nastrój, miejsce, strój. Wtedy też ustalamy, co ma pozostać prywatne.</p>
+        </li>
+        <li>
+          <h3>Sesja</h3>
+          <p>Naturalne światło, ruch i czas, by poczuć się swobodnie. Nie musisz umieć pozować, pojawią się delikatne wskazówki.</p>
+        </li>
+        <li>
+          <h3>Zdjęcia</h3>
+          <p>Razem decydujemy, które kadry zostają tylko dla Ciebie, a które mogą trafić do portfolio.</p>
+        </li>
+      </ol>
+    </section>
+  <section class="invite" aria-labelledby="invite-title">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2 id="invite-title">Opowiedz mi <em>swoją historię.</em></h2>
+          <p>Napisz, jak wyobrażasz sobie swoją sesję. Odpowiem i razem wszystko zaplanujemy.</p>
+        </div>
+        <a class="button" href="./kontakt.html">Napisz do mnie</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <a class="wordmark" href="./" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
+    <p>Prototyp strony fotograficznej · Zdjęcia poglądowe</p>
+    <nav aria-label="Menu w stopce"><a href="./portfolio.html">Portfolio</a><a href="./o-lelamika.html">O lelamika</a><a href="./kontakt.html">Kontakt</a></nav>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Preview layout: one job per page.
+   Start invites and explains, Portfolio shows the collections, O lelamika builds trust,
+   Kontakt books the session. Nothing is shown twice. */
+
+/* Start: how a session goes */
+.steps { border-top: 1px solid var(--line); padding-block: clamp(3rem, 7vw, 6.5rem); }
+.steps-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); counter-reset: step; }
+.steps-list li { counter-increment: step; border-top: 1px solid var(--espresso); padding-top: 1.1rem; }
+.steps-list li::before { content: counter(step); display: block; font: italic 400 2.4rem/1 var(--serif); color: var(--accent); margin-bottom: .9rem; }
+.steps-list h3 { margin-bottom: .6rem; }
+.steps-list p { color: var(--taupe); }
+
+/* Start: invitation to get in touch */
+.invite { background: var(--rose); padding-block: clamp(3rem, 7vw, 6rem); }
+.invite .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: end; justify-content: space-between; }
+.invite h2 { margin-top: .65rem; }
+.invite p:not(.eyebrow) { color: var(--taupe); margin-top: 1rem; }
+
+/* Portfolio: the only place with the collections */
+.portfolio-page { padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 7vw, 6.5rem); }
+.pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem); }
+.pf-card { display: block; text-decoration: none; color: inherit; }
+.pf-card img { aspect-ratio: 1.2; transition: filter .3s; }
+.pf-card:hover img { filter: brightness(.94); }
+.pf-meta { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; align-items: baseline; margin-top: 1rem; }
+.pf-meta h2 { font-size: clamp(2.1rem, 3.2vw, 3rem); letter-spacing: -.035em; }
+.pf-meta .pf-open { font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: .1rem; white-space: nowrap; }
+.pf-card:hover .pf-open { color: var(--accent); }
+.pf-meta p { grid-column: 1 / -1; color: var(--taupe); }
+.pf-tag { display: inline-block; margin-left: .6rem; vertical-align: middle; font: 500 .75rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.pf-help { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: baseline; }
+.pf-help p { color: var(--taupe); max-width: none; }
+
+@media (max-width: 760px) {
+  .steps-list { grid-template-columns: 1fr; }
+  .pf-grid { grid-template-columns: 1fr; }
+}

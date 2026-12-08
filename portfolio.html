@@ -10,64 +10,57 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./layout.css?v=1">
+  <link rel="stylesheet" href="./transitions.css?v=2">
+  <meta name="robots" content="noindex, nofollow">
   <script src="./site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Przejdź do treści</a>
   <header class="masthead" id="top">
-    <a class="wordmark" href="./index.html" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
+    <a class="wordmark" href="./" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
     <nav id="site-nav" aria-label="Menu główne">
-      <a href="./index.html">Start</a>
       <a href="./portfolio.html" aria-current="page">Portfolio</a>
-      <a href="./o-lalemika.html">O lelamika</a>
+      <a href="./o-lelamika.html">O lelamika</a>
       <a href="./kontakt.html" class="nav-contact">Kontakt</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
-  <section class="collections wrap" id="collections" aria-labelledby="collections-title">
+  <section class="wrap portfolio-page" aria-labelledby="collections-title">
       <div class="section-intro">
-        <p class="eyebrow">Kolekcje</p>
-        <h1 id="collections-title">Portfolio</h1>
-        <p>Portrety ludzi, więzi i chwil, które chcesz zachować. Wszystkie zdjęcia w kolekcjach są poglądowe.</p>
+        <p class="eyebrow">Portfolio</p>
+        <h1 id="collections-title"><span class="ln"><span style="--i:0">Kolekcje</span></span></h1>
+        <p>Portrety ludzi, więzi i chwil, które chcesz zachować. Wybierz kolekcję, aby zobaczyć galerię.</p>
       </div>
-      <div class="collection-grid">
-        <article class="collection" id="womanhood">
-          <img src="./womanhood.jpg" alt="Portret kobiety w miękkim świetle" loading="lazy">
-          <h3>Kobiecość</h3>
-          <p>Przestrzeń, by pokazać siebie taką, jaka jesteś na tym etapie życia.</p>
-          <a class="text-link" href="./kobiecosc.html" aria-label="Otwórz galerię Kobiecość">Zobacz galerię</a>
-        </article>
-        <article class="collection" id="love">
-          <img src="./love.jpg" alt="Para tuli się na wietrznej łące" loading="lazy">
-          <h3>Historie miłosne</h3>
-          <p>To, jak szukacie swoich dłoni, kiedy nikt nie patrzy.</p>
-          <a class="text-link" href="./historie-milosne.html" aria-label="Otwórz galerię Historie miłosne">Zobacz galerię</a>
-        </article>
-        <article class="collection" id="family">
-          <img src="./family.jpg" alt="Rodzina bawi się na słonecznej łące" loading="lazy">
-          <h3>Historie rodzinne</h3>
-          <p>Małe rytuały, śmiech i cała czułość wspólnej codzienności.</p>
-          <a class="text-link" href="./historie-rodzinne.html" aria-label="Otwórz galerię Historie rodzinne">Zobacz galerię</a>
-        </article>
+      <div class="pf-grid">
+        <a class="pf-card" href="./kobiecosc.html">
+          <img style="view-transition-name: photo-kobiecosc" src="./womanhood.jpg" alt="Portret kobiety w miękkim świetle" loading="lazy">
+          <div class="pf-meta"><h2>Kobiecość</h2><span class="pf-open">Zobacz galerię</span><p>Przestrzeń, by pokazać siebie taką, jaka jesteś na tym etapie życia.</p></div>
+        </a>
+        <a class="pf-card" href="./historie-milosne.html">
+          <img style="view-transition-name: photo-milosne" src="./love.jpg" alt="Para tuli się na wietrznej łące" loading="lazy">
+          <div class="pf-meta"><h2>Historie miłosne</h2><span class="pf-open">Zobacz galerię</span><p>To, jak szukacie swoich dłoni, kiedy nikt nie patrzy.</p></div>
+        </a>
+        <a class="pf-card" href="./historie-rodzinne.html">
+          <img style="view-transition-name: photo-rodzinne" src="./family.jpg" alt="Rodzina bawi się na słonecznej łące" loading="lazy">
+          <div class="pf-meta"><h2>Historie rodzinne</h2><span class="pf-open">Zobacz galerię</span><p>Małe rytuały, śmiech i cała czułość wspólnej codzienności.</p></div>
+        </a>
+        <a class="pf-card" href="./portrety-intymne.html">
+          <img style="view-transition-name: photo-intymne" src="./intimate.jpg" alt="Dorosła kobieta w jedwabnym szlafroku siedzi w półcieniu" loading="lazy">
+          <div class="pf-meta"><h2>Portrety intymne<span class="pf-tag">Dla dorosłych</span></h2><span class="pf-open">Zobacz galerię</span><p>Spokojne portrety w miękkim świetle. Przed sesją rozmawiamy o stroju, granicach i prywatności.</p></div>
+        </a>
       </div>
-    </section>
-  <section class="intimate" id="intimate" aria-labelledby="intimate-title">
-      <div class="wrap split">
-        <img src="./intimate.jpg" alt="Dorosła kobieta w jedwabnym szlafroku siedzi w półcieniu" loading="lazy">
-        <div>
-          <p class="eyebrow">Sesje dla osób dorosłych</p>
-          <h2 id="intimate-title">Portrety <em>intymne.</em></h2>
-          <p>Spokojne portrety w miękkim świetle, w atmosferze, w której możesz czuć się swobodnie. Przed sesją możemy porozmawiać o stroju, granicach i prywatności.</p>
-          <a class="text-link" href="./portrety-intymne.html" aria-label="Otwórz galerię Portrety intymne">Zobacz galerię</a>
-        </div>
+      <div class="pf-help">
+        <p>Nie wiesz, którą kolekcję wybrać? Napisz, dopasujemy sesję do Ciebie.</p>
+        <a class="text-link" href="./kontakt.html">Napisz do mnie</a>
       </div>
     </section>
   </main>
   <footer class="wrap footer">
-    <a class="wordmark" href="./index.html" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
+    <a class="wordmark" href="./" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
     <p>Prototyp strony fotograficznej · Zdjęcia poglądowe</p>
-    <nav aria-label="Menu w stopce"><a href="./portfolio.html">Portfolio</a><a href="./o-lalemika.html">O lelamika</a><a href="./kontakt.html">Kontakt</a></nav>
+    <nav aria-label="Menu w stopce"><a href="./portfolio.html">Portfolio</a><a href="./o-lelamika.html">O lelamika</a><a href="./kontakt.html">Kontakt</a></nav>
   </footer>
 
 </body>
