@@ -1,6 +1,6 @@
 /* A small aperture that blinks between preview pages.
    It closes for a moment when you leave and opens when the next page arrives.
-   It never covers the page: just a quiet nod to the camera. */
+   The page behind it blurs briefly, like a lens refocusing. */
 
 .shutter-screen {
   position: fixed;
@@ -42,6 +42,23 @@
 /* Leaving: the aperture appears and closes. */
 .shutter-out .shutter-screen { visibility: visible; }
 .shutter-out .shutter-screen svg { animation: shutter-show 90ms ease-out both; }
+
+/* The page softens out of focus while the aperture closes,
+   and the next page comes back into focus as it opens. */
+.shutter-out body > :not(.shutter-screen) {
+  filter: blur(7px);
+  opacity: .9;
+  transition: filter 200ms ease-in, opacity 200ms ease-in;
+}
+
+.shutter-in body > :not(.shutter-screen) {
+  animation: shutter-focus 340ms cubic-bezier(.2, .6, .3, 1) both;
+}
+
+@keyframes shutter-focus {
+  from { filter: blur(7px); opacity: .9; }
+  to   { filter: none; opacity: 1; }
+}
 
 /* Arriving: the aperture opens and fades away. */
 .shutter-in .shutter-screen {
