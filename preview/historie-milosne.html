@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="./shutter.css?v=6">
+  <link rel="stylesheet" href="./shutter.css?v=7">
   <script>
     try {
       const key = "lelamika:preview:shutter";
@@ -27,11 +27,14 @@
     }
   </script>
   <script src="../site.js" defer></script>
-  <script src="./shutter.js?v=6" defer></script>
+  <script src="./shutter.js?v=7" defer></script>
 </head>
 <body>
   <div class="shutter-screen" aria-hidden="true">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <svg viewBox="0 0 100 100" focusable="false">
+      <defs><clipPath id="shutter-lens"><circle cx="50" cy="50" r="46"/></clipPath></defs>
+      <circle class="shutter-disc" cx="50" cy="50" r="46"/>
+      <g clip-path="url(#shutter-lens)">
       <path class="shutter-blade" d="M50.00 50.00L370.00 50.00L569.52 -200.19L249.52 -200.19Z"/>
       <path class="shutter-blade" d="M50.00 50.00L249.52 300.19L569.52 300.19L370.00 50.00Z"/>
       <path class="shutter-blade" d="M50.00 50.00L-21.21 361.98L178.31 612.16L249.52 300.19Z"/>
@@ -39,8 +42,9 @@
       <path class="shutter-blade" d="M50.00 50.00L-238.31 -88.84L-526.62 50.00L-238.31 188.84Z"/>
       <path class="shutter-blade" d="M50.00 50.00L-21.21 -261.98L-309.52 -400.82L-238.31 -88.84Z"/>
       <path class="shutter-blade" d="M50.00 50.00L249.52 -200.19L178.31 -512.16L-21.21 -261.98Z"/>
+      </g>
+      <circle class="shutter-ring" cx="50" cy="50" r="46"/>
     </svg>
-    <p class="shutter-label">Historie miłosne</p>
   </div>
   <a class="skip" href="#main">Przejdź do treści</a>
   <header class="masthead" id="top">

@@ -1,92 +1,67 @@
-/* Full-screen iris transition between preview pages.
-   Seven flat blades (drawn by shutter.js) in the site's palette close over the page you leave,
-   name the page you are going to, and open over the page you arrive at. */
+/* A small aperture that blinks between preview pages.
+   It closes for a moment when you leave and opens when the next page arrives.
+   It never covers the page: just a quiet nod to the camera. */
 
 .shutter-screen {
   position: fixed;
   inset: 0;
   z-index: 1000;
+  display: grid;
+  place-items: center;
   visibility: hidden;
   pointer-events: none;
-  contain: strict;
 }
 
 .shutter-screen svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 8px #30221e33);
+  opacity: 0;
+}
+
+.shutter-disc {
+  fill: #f7f1e8;
+  fill-opacity: .92;
+}
+
+.shutter-ring {
+  fill: none;
+  stroke: #30221e;
+  stroke-width: 2.2;
 }
 
 .shutter-blade {
   fill: #30221e;
   stroke: #f7f1e8;
-  stroke-opacity: .2;
-  stroke-width: 1;
+  stroke-opacity: .35;
+  stroke-width: .8;
   stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
 }
 
-.shutter-label {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: none;
-  margin: 0;
-  padding: 1rem;
-  padding-top: clamp(9rem, 26vh, 13rem);   /* sits just below the point where the blades meet */
-  text-align: center;
-  font: italic 400 clamp(1.6rem, 3.4vw, 2.6rem)/1 "Cormorant Garamond", Georgia, serif;
-  letter-spacing: .01em;
-  color: #f7f1e8;
-  opacity: 0;
-}
+/* Leaving: the aperture appears and closes. */
+.shutter-out .shutter-screen { visibility: visible; }
+.shutter-out .shutter-screen svg { animation: shutter-show 90ms ease-out both; }
 
-.shutter-label::after {
-  content: ".";
-  color: #c98a80;
-}
-
-/* Leaving: the iris closes over the current page. */
-.shutter-out .shutter-screen {
-  visibility: visible;
-  pointer-events: auto;
-}
-
-
-.shutter-out .shutter-label {
-  animation: label-in 240ms 300ms ease-out both;
-}
-
-/* Arriving: the new page starts behind a closed iris that opens. */
+/* Arriving: the aperture opens and fades away. */
 .shutter-in .shutter-screen {
   visibility: visible;
-  animation: shutter-failsafe 0s 1.5s forwards;
+  animation: shutter-failsafe 0s 1s forwards;
+}
+.shutter-in .shutter-screen svg { opacity: 1; animation: shutter-hide 140ms 260ms ease-in both; }
+
+@keyframes shutter-show {
+  from { opacity: 0; transform: scale(.85); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes shutter-hide {
+  from { opacity: 1; }
+  to   { opacity: 0; transform: scale(.9); }
 }
 
 @keyframes shutter-failsafe {
   to { visibility: hidden; }
-}
-
-
-.shutter-in .shutter-label {
-  animation: label-out 170ms ease-in both;
-}
-
-.shutter-in .hero-copy {
-  animation-delay: .3s;
-}
-
-@keyframes label-in {
-  from { opacity: 0; transform: translateY(.35rem); }
-  to   { opacity: 1; transform: none; }
-}
-
-@keyframes label-out {
-  from { opacity: 1; }
-  to   { opacity: 0; transform: translateY(-.35rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

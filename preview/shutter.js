@@ -1,33 +1,25 @@
 const shutterMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const shutterRoot = document.documentElement;
 const shutterKey = "lelamika:preview:shutter";
-const shutterLabel = document.querySelector(".shutter-label");
 const previewRoot = new URL("./", location.href);
 
-// Pages the iris runs between, with the name shown while it is closed.
-const previewPages = new Map([
-  ["", "lelamika"],
-  ["index.html", "lelamika"],
-  ["portfolio.html", "Portfolio"],
-  ["o-lelamika.html", "O lelamika"],
-  ["kontakt.html", "Kontakt"],
-  ["kobiecosc.html", "Kobiecość"],
-  ["historie-milosne.html", "Historie miłosne"],
-  ["historie-rodzinne.html", "Historie rodzinne"],
-  ["portrety-intymne.html", "Portrety intymne"]
+// Pages the aperture blinks between.
+const previewPages = new Set([
+  "", "index.html", "portfolio.html", "o-lelamika.html", "kontakt.html",
+  "kobiecosc.html", "historie-milosne.html", "historie-rodzinne.html", "portrety-intymne.html"
 ]);
 
-const CLOSE_MS = 380;
-const OPEN_DELAY_MS = 90;
-const OPEN_MS = 640;
+const CLOSE_MS = 200;
+const OPEN_DELAY_MS = 0;
+const OPEN_MS = 280;
 
-// Iris geometry, in the 100×100 viewBox (centre 50,50, sliced to cover the screen).
+// Iris geometry, in the 100×100 viewBox (centre 50,50, clipped to the lens).
 // Blade i is the wedge between the aperture edge it owns and the extension of its
 // neighbour's edge, so the seven blades tile everything outside a regular heptagon.
 // r is the heptagon's inradius; at r = 0 every blade meets in the centre.
 const BLADES = [...document.querySelectorAll(".shutter-blade")];
 const STEP = (2 * Math.PI) / Math.max(BLADES.length, 1);
-const OPEN_RADIUS = 76;          // past the screen corners
+const OPEN_RADIUS = 47;          // just outside the lens
 const OPEN_TWIST = -0.9;         // radians the blades swing while opening
 const FAR = 320;
 
@@ -131,7 +123,7 @@ function reveal() {
   shutterRoot.classList.add("shutter-in");
   animateIris(1, 0, OPEN_MS, OPEN_DELAY_MS, easeOut);
   clearTimeout(revealTimer);
-  revealTimer = setTimeout(finishReveal, OPEN_DELAY_MS + OPEN_MS + 40);
+  revealTimer = setTimeout(finishReveal, 420);
 }
 
 if (shutterRoot.classList.contains("shutter-in")) reveal();
@@ -149,10 +141,9 @@ document.addEventListener("click", (event) => {
   nextPage = url;
   preloadPage(url);
   finishReveal();
-  if (shutterLabel) shutterLabel.textContent = previewPages.get(pageKey(url));
   shutterRoot.classList.add("shutter-out");
   animateIris(0, 1, CLOSE_MS, 0, easeInOut);
-  leaveTimer = setTimeout(navigate, CLOSE_MS + 20);
+  leaveTimer = setTimeout(navigate, CLOSE_MS + 10);
 });
 
 window.addEventListener("pagehide", () => {
@@ -164,7 +155,6 @@ window.addEventListener("pagehide", () => {
 
 window.addEventListener("pageshow", (event) => {
   if (!event.persisted) return;
-  if (shutterLabel) shutterLabel.textContent = previewPages.get(pageKey(location)) ?? "lelamika";
   reveal();
 });
 
