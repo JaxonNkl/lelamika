@@ -11,43 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="./layout.css?v=1">
+  <link rel="stylesheet" href="./transitions.css?v=2">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="./shutter.css?v=9">
-  <script>
-    try {
-      const key = "lelamika:preview:shutter";
-      const pending = JSON.parse(sessionStorage.getItem(key));
-      sessionStorage.removeItem(key);
-      const historyVisit = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
-      const linkedVisit = pending?.href === location.href && Date.now() - pending.time < 15000;
-      if ((historyVisit || linkedVisit) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("focus-in");
-        if (linkedVisit && pending.blink) document.documentElement.classList.add("shutter-in");
-      }
-    } catch {
-      // The page is still available when tab storage is disabled.
-    }
-  </script>
   <script src="../site.js" defer></script>
-  <script src="./shutter.js?v=9" defer></script>
 </head>
 <body>
-  <div class="shutter-screen" aria-hidden="true">
-    <svg viewBox="0 0 100 100" focusable="false">
-      <defs><clipPath id="shutter-lens"><circle cx="50" cy="50" r="46"/></clipPath></defs>
-      <circle class="shutter-disc" cx="50" cy="50" r="46"/>
-      <g clip-path="url(#shutter-lens)">
-      <path class="shutter-blade" d="M50.00 50.00L370.00 50.00L569.52 -200.19L249.52 -200.19Z"/>
-      <path class="shutter-blade" d="M50.00 50.00L249.52 300.19L569.52 300.19L370.00 50.00Z"/>
-      <path class="shutter-blade" d="M50.00 50.00L-21.21 361.98L178.31 612.16L249.52 300.19Z"/>
-      <path class="shutter-blade" d="M50.00 50.00L-238.31 188.84L-309.52 500.82L-21.21 361.98Z"/>
-      <path class="shutter-blade" d="M50.00 50.00L-238.31 -88.84L-526.62 50.00L-238.31 188.84Z"/>
-      <path class="shutter-blade" d="M50.00 50.00L-21.21 -261.98L-309.52 -400.82L-238.31 -88.84Z"/>
-      <path class="shutter-blade" d="M50.00 50.00L249.52 -200.19L178.31 -512.16L-21.21 -261.98Z"/>
-      </g>
-      <circle class="shutter-ring" cx="50" cy="50" r="46"/>
-    </svg>
-  </div>
   <a class="skip" href="#main">Przejdź do treści</a>
   <header class="masthead" id="top">
     <a class="wordmark" href="./" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
@@ -61,11 +29,11 @@
   <main id="main" tabindex="-1">
     <section class="wrap subpage album" aria-labelledby="album-title">
       <a class="text-link" href="./portfolio.html">Wróć do portfolio</a>
-      <h1 id="album-title">Historie miłosne</h1>
+      <h1 id="album-title"><span class="ln"><span style="--i:0">Historie miłosne</span></span></h1>
       <p>To, jak szukacie swoich dłoni, kiedy nikt nie patrzy.</p>
       <p class="note">Zdjęcia poglądowe. Wybierz zdjęcie, aby je powiększyć.</p>
       <div class="album-grid">
-      <a href="../love.jpg" data-photo aria-label="Powiększ zdjęcie 1"><img src="../love.jpg" alt="Para tuli się na wietrznej łące" width="508" height="508"></a>
+      <a href="../love.jpg" data-photo aria-label="Powiększ zdjęcie 1"><img style="view-transition-name: photo-milosne" src="../love.jpg" alt="Para tuli się na wietrznej łące" width="508" height="508"></a>
       <a href="../love-2.jpg" data-photo aria-label="Powiększ zdjęcie 2"><img src="../love-2.jpg" alt="Para siedzi ramię w ramię na wydmie" width="508" height="508"></a>
       </div>
       <a class="button" href="./kontakt.html?kolekcja=historie-milosne">Zapytaj o tę sesję</a>

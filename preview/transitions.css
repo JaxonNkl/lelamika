@@ -1,0 +1,51 @@
+/* Page transitions for the preview: calm, quick, never in the way.
+   - The browser cross-fades between pages itself (View Transitions), so a click is never delayed.
+   - A collection photo travels from its Portfolio card to the top of its gallery, and back.
+   - The menu bar stays put while the content changes underneath it.
+   - Each page's title slides up from under a hidden edge.
+   Chrome, Edge and Safari animate this; other browsers simply change pages. */
+
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); }
+
+@view-transition { navigation: auto; }
+
+/* The page underneath: the old one fades and lifts away, the new one settles in. */
+::view-transition-old(root) { animation: vt-leave 260ms cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-enter 480ms 90ms var(--ease-out) both; }
+
+@keyframes vt-leave { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes vt-enter { from { opacity: 0; transform: translateY(12px); } }
+
+/* The menu bar does not move. */
+.masthead { view-transition-name: masthead; }
+::view-transition-group(masthead) { animation-duration: 0s; }
+
+/* Collection photos travel between the Portfolio card and the gallery. */
+::view-transition-group(*) { animation-duration: 640ms; animation-timing-function: var(--ease-out); }
+::view-transition-old(photo-kobiecosc), ::view-transition-new(photo-kobiecosc),
+::view-transition-old(photo-milosne), ::view-transition-new(photo-milosne),
+::view-transition-old(photo-rodzinne), ::view-transition-new(photo-rodzinne),
+::view-transition-old(photo-intymne), ::view-transition-new(photo-intymne) {
+  height: 100%;
+  object-fit: cover;
+  animation: none;
+}
+/* One photo travels: hide the outgoing copy instead of cross-fading two crops. */
+::view-transition-old(photo-kobiecosc), ::view-transition-old(photo-milosne),
+::view-transition-old(photo-rodzinne), ::view-transition-old(photo-intymne) { opacity: 0; }
+
+/* Titles slide up from under a hidden edge, line by line. */
+.ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.ln > span { display: block; animation: title-rise 900ms var(--ease-out) both; animation-delay: calc(120ms + var(--i, 0) * 110ms); }
+.ln em { display: inline; }
+
+@keyframes title-rise { from { transform: translateY(105%); } }
+
+/* The old entrance animation of the home page text is replaced by the title reveal. */
+.hero-copy { animation: none; }
+.hero-copy > :not(h1) { animation: soft-rise 700ms 320ms var(--ease-out) both; }
+@keyframes soft-rise { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
