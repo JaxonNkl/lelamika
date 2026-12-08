@@ -16,6 +16,12 @@
 .invite h2 { margin-top: .65rem; }
 .invite p:not(.eyebrow) { color: var(--taupe); margin-top: 1rem; }
 
+/* Galleries with many photos: an even grid of portrait frames. */
+.album-grid.many { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.6rem, 1.6vw, 1.25rem); }
+.album-grid.many a + a { margin-top: 0; }
+.album-grid.many img { aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 600px) { .album-grid.many { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* Portfolio: the only place with the collections */
 .portfolio-page { padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 7vw, 6.5rem); }
 .pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem); }
@@ -23,6 +29,8 @@
 .pf-card:first-child { grid-column: 1 / -1; }
 .pf-card:first-child img { aspect-ratio: 2.1; object-position: center 35%; }
 .pf-card { display: block; text-decoration: none; color: inherit; }
+.pf-card img.pf-low { object-position: center 72%; }
+.pf-card img.pf-mid { object-position: center 45%; }
 .pf-card img { aspect-ratio: 1.2; transition: filter .3s; }
 .pf-card:hover img { filter: brightness(.94); }
 .pf-meta { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; align-items: baseline; margin-top: 1rem; }

@@ -38,7 +38,7 @@ function showPhoto(step) {
   const photo = photos[photoIndex];
   galleryImage.alt = photo.querySelector("img").alt;
   galleryImage.src = photo.href;
-  galleryCaption.textContent = `${photoIndex + 1} z ${photos.length} · Zdjęcie poglądowe`;
+  galleryCaption.textContent = `${photoIndex + 1} z ${photos.length} · ${photo.dataset.caption || "Zdjęcie poglądowe"}`;
 }
 
 if (dialog && typeof dialog.showModal === "function") {
