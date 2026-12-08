@@ -12,10 +12,39 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./layout.css?v=1">
   <link rel="stylesheet" href="./transitions.css?v=2">
+  <script>
+    try {
+      const introKey = "lelamika:intro-seen";
+      if (sessionStorage.getItem(introKey)) {
+        document.documentElement.classList.add("intro-seen");
+      } else {
+        sessionStorage.setItem(introKey, "1");
+      }
+    } catch {
+      document.documentElement.classList.add("intro-seen");
+    }
+  </script>
+  <style>
+    .intro-seen .opening { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      /* The title and text wait for the intro curtain, then rise as usual. */
+      html:not(.intro-seen) .opening ~ main .ln > span { animation-delay: calc(3.25s + var(--i, 0) * 110ms); }
+      html:not(.intro-seen) .opening ~ main .hero-copy > :not(h1) { animation-delay: 3.5s; }
+      .opening:has(~ main :focus-visible) ~ main :is(.ln > span, .hero-copy > :not(h1)) { animation-delay: 0s; }
+    }
+  </style>
   <meta name="robots" content="noindex, nofollow">
   <script src="./site.js" defer></script>
 </head>
 <body>
+  <div class="opening" aria-hidden="true">
+    <div class="opening-words">
+      <span class="wordmark">lelamika</span>
+      <span class="wordmark">chwile</span>
+      <span class="wordmark">sztuka</span>
+      <span class="wordmark">uczucia</span>
+    </div>
+  </div>
   <a class="skip" href="#main">Przejdź do treści</a>
   <header class="masthead" id="top">
     <a class="wordmark" href="./" aria-label="lelamika, strona główna">lelamika<span>.</span></a>
