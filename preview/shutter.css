@@ -1,6 +1,7 @@
-/* A small aperture that blinks between preview pages.
-   It closes for a moment when you leave and opens when the next page arrives.
-   The page behind it blurs briefly, like a lens refocusing. */
+/* Page transitions for the preview.
+   Every page change is instant and the new page comes into focus in a quarter second.
+   On the first page change of a visit, and when a collection opens, a small aperture
+   also blinks in the centre while the page behind it blurs, like a lens refocusing. */
 
 .shutter-screen {
   position: fixed;
@@ -51,12 +52,19 @@
   transition: filter 200ms ease-in, opacity 200ms ease-in;
 }
 
+/* Every arrival from another page: a short focus pull, no waiting. */
+.focus-in body > :not(.shutter-screen) {
+  animation: shutter-focus 260ms cubic-bezier(.2, .6, .3, 1) both;
+}
+
+/* After a blink the focus pull is a little deeper and slower. */
 .shutter-in body > :not(.shutter-screen) {
-  animation: shutter-focus 340ms cubic-bezier(.2, .6, .3, 1) both;
+  animation-duration: 340ms;
+  --focus-from: 7px;
 }
 
 @keyframes shutter-focus {
-  from { filter: blur(7px); opacity: .9; }
+  from { filter: blur(var(--focus-from, 4px)); opacity: .92; }
   to   { filter: none; opacity: 1; }
 }
 

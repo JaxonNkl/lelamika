@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="./shutter.css?v=8">
+  <link rel="stylesheet" href="./shutter.css?v=9">
   <script>
     try {
       const key = "lelamika:preview:shutter";
@@ -20,14 +20,15 @@
       const historyVisit = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
       const linkedVisit = pending?.href === location.href && Date.now() - pending.time < 15000;
       if ((historyVisit || linkedVisit) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.documentElement.classList.add("shutter-in");
+        document.documentElement.classList.add("focus-in");
+        if (linkedVisit && pending.blink) document.documentElement.classList.add("shutter-in");
       }
     } catch {
       // The page is still available when tab storage is disabled.
     }
   </script>
   <script src="../site.js" defer></script>
-  <script src="./shutter.js?v=8" defer></script>
+  <script src="./shutter.js?v=9" defer></script>
 </head>
 <body>
   <div class="shutter-screen" aria-hidden="true">

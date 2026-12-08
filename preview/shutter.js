@@ -3,11 +3,21 @@ const shutterRoot = document.documentElement;
 const shutterKey = "lelamika:preview:shutter";
 const previewRoot = new URL("./", location.href);
 
-// Pages the aperture blinks between.
+// Pages the transition runs between.
 const previewPages = new Set([
   "", "index.html", "portfolio.html", "o-lelamika.html", "kontakt.html",
   "kobiecosc.html", "historie-milosne.html", "historie-rodzinne.html", "portrety-intymne.html"
 ]);
+
+// The aperture is a signature, not a toll: it blinks on the first page change of a
+// visit and when a collection opens, never while someone is clicking quickly.
+// Every other page change is instant and the new page simply comes into focus.
+const galleryPages = new Set([
+  "kobiecosc.html", "historie-milosne.html", "historie-rodzinne.html", "portrety-intymne.html"
+]);
+const lastKey = "lelamika:preview:last";
+const blinkedKey = "lelamika:preview:blinked";
+const QUICK_MS = 5000;
 
 const CLOSE_MS = 200;
 const OPEN_DELAY_MS = 0;
@@ -96,18 +106,31 @@ function warmDestination(event) {
   if (url) preloadPage(url);
 }
 
+function store(key, value) {
+  try { sessionStorage.setItem(key, value); } catch { /* storage may be unavailable */ }
+}
+
+function read(key) {
+  try { return sessionStorage.getItem(key); } catch { return null; }
+}
+
+function shouldBlink(url) {
+  const blinked = read(blinkedKey) === "1";
+  const sinceLast = Date.now() - Number(read(lastKey) || 0);
+  if (blinked && sinceLast < QUICK_MS) return false;
+  return !blinked || galleryPages.has(pageKey(url));
+}
+
+// Tell the next page how it was reached, so it can come into focus (and open the aperture).
+function announce(url, blink) {
+  store(shutterKey, JSON.stringify({ href: url.href, time: Date.now(), blink }));
+  store(lastKey, String(Date.now()));
+  if (blink) store(blinkedKey, "1");
+}
+
 function navigate() {
   const url = nextPage;
   nextPage = null;
-  if (!shutterMotion.matches) {
-    try {
-      sessionStorage.setItem(shutterKey, JSON.stringify({ href: url.href, time: Date.now() }));
-    } catch {
-      // Navigation still works when tab storage is unavailable.
-    }
-  } else {
-    shutterRoot.classList.remove("shutter-out");
-  }
   location.assign(url.href);
   // Restore interaction if a browser stops the navigation before pagehide.
   leaveTimer = setTimeout(() => shutterRoot.classList.remove("shutter-out"), 3000);
@@ -115,18 +138,21 @@ function navigate() {
 
 function finishReveal() {
   clearTimeout(revealTimer);
-  shutterRoot.classList.remove("shutter-in");
+  shutterRoot.classList.remove("shutter-in", "focus-in");
 }
 
-function reveal() {
+function reveal(blink) {
   if (shutterMotion.matches) return;
-  shutterRoot.classList.add("shutter-in");
-  animateIris(1, 0, OPEN_MS, OPEN_DELAY_MS, easeOut);
+  shutterRoot.classList.add("focus-in");
+  if (blink) {
+    shutterRoot.classList.add("shutter-in");
+    animateIris(1, 0, OPEN_MS, OPEN_DELAY_MS, easeOut);
+  }
   clearTimeout(revealTimer);
   revealTimer = setTimeout(finishReveal, 420);
 }
 
-if (shutterRoot.classList.contains("shutter-in")) reveal();
+if (shutterRoot.classList.contains("focus-in")) reveal(shutterRoot.classList.contains("shutter-in"));
 
 document.addEventListener("pointerover", warmDestination);
 document.addEventListener("focusin", warmDestination);
@@ -136,8 +162,14 @@ document.addEventListener("click", (event) => {
       event.shiftKey || event.altKey || shutterMotion.matches) return;
   const url = previewDestination(event);
   if (!url) return;
+  if (nextPage || shutterRoot.classList.contains("shutter-out")) {
+    event.preventDefault();
+    return;
+  }
+  const blink = shouldBlink(url);
+  announce(url, blink);
+  if (!blink) return;                  // instant: the browser follows the link as usual
   event.preventDefault();
-  if (nextPage || shutterRoot.classList.contains("shutter-out")) return;
   nextPage = url;
   preloadPage(url);
   finishReveal();
@@ -154,8 +186,7 @@ window.addEventListener("pagehide", () => {
 });
 
 window.addEventListener("pageshow", (event) => {
-  if (!event.persisted) return;
-  reveal();
+  if (event.persisted) reveal(false);
 });
 
 shutterMotion.addEventListener("change", () => {
@@ -163,6 +194,7 @@ shutterMotion.addEventListener("change", () => {
   finishReveal();
   if (nextPage) {
     clearTimeout(leaveTimer);
+    shutterRoot.classList.remove("shutter-out");
     navigate();
   }
 });
