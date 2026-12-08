@@ -1,0 +1,76 @@
+.shutter-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #F6F1EB;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.shutter-screen svg {
+  width: clamp(76px, 11vw, 108px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 5px 9px #33261c30);
+}
+
+.shutter-blade {
+  transform-origin: 78px 50px;
+  transform: rotate(45deg);
+}
+
+.shutter-out .shutter-screen {
+  visibility: visible;
+  pointer-events: auto;
+  animation: shutter-cover 200ms ease-out both;
+}
+
+.shutter-out .shutter-blade {
+  animation: shutter-close 530ms both;
+}
+
+.shutter-in .shutter-screen {
+  visibility: visible;
+  pointer-events: auto;
+  animation: shutter-uncover 510ms both;
+}
+
+.shutter-in .shutter-blade {
+  animation: shutter-open 510ms both;
+}
+
+.shutter-in .hero-copy {
+  animation: none;
+}
+
+@keyframes shutter-cover {
+  to { opacity: 1; }
+}
+
+@keyframes shutter-close {
+  0%, 29% {
+    transform: rotate(45deg);
+    animation-timing-function: cubic-bezier(.55, .02, .38, 1);
+  }
+  83%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes shutter-open {
+  0%, 10% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(.3, .03, .23, 1);
+  }
+  76%, 100% { transform: rotate(45deg); }
+}
+
+@keyframes shutter-uncover {
+  0%, 67% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shutter-screen { display: none; }
+}
