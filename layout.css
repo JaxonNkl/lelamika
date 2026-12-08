@@ -32,6 +32,8 @@
 .pf-help p { color: var(--taupe); max-width: none; }
 
 @media (max-width: 760px) {
+  /* Comfortable tap targets for the menu and footer links on phones. */
+  #site-nav a:not(.nav-contact), .footer nav a { display: inline-block; padding-block: .7rem; }
   .steps-list { grid-template-columns: 1fr; }
   .pf-grid { grid-template-columns: 1fr; }
 }

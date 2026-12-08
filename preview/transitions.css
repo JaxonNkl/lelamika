@@ -39,7 +39,8 @@
 .ln > span { display: block; animation: title-rise 900ms var(--ease-out) both; animation-delay: calc(120ms + var(--i, 0) * 110ms); }
 .ln em { display: inline; }
 
-@keyframes title-rise { from { transform: translateY(105%); } }
+/* Start fully below the mask, accents and dots included, so nothing peeks out early. */
+@keyframes title-rise { from { transform: translateY(calc(100% + .35em)); } }
 
 /* The old entrance animation of the home page text is replaced by the title reveal. */
 .hero-copy { animation: none; }
