@@ -25,14 +25,16 @@
 ::view-transition-old(photo-kobiecosc), ::view-transition-new(photo-kobiecosc),
 ::view-transition-old(photo-milosne), ::view-transition-new(photo-milosne),
 ::view-transition-old(photo-rodzinne), ::view-transition-new(photo-rodzinne),
-::view-transition-old(photo-intymne), ::view-transition-new(photo-intymne) {
+::view-transition-old(photo-intymne), ::view-transition-new(photo-intymne),
+::view-transition-old(photo-wizerunkowa), ::view-transition-new(photo-wizerunkowa) {
   height: 100%;
   object-fit: cover;
   animation: none;
 }
 /* One photo travels: hide the outgoing copy instead of cross-fading two crops. */
 ::view-transition-old(photo-kobiecosc), ::view-transition-old(photo-milosne),
-::view-transition-old(photo-rodzinne), ::view-transition-old(photo-intymne) { opacity: 0; }
+::view-transition-old(photo-rodzinne), ::view-transition-old(photo-intymne),
+::view-transition-old(photo-wizerunkowa) { opacity: 0; }
 
 /* Titles slide up from under a hidden edge, line by line. */
 .ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }

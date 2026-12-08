@@ -19,6 +19,9 @@
 /* Portfolio: the only place with the collections */
 .portfolio-page { padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 7vw, 6.5rem); }
 .pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
+.pf-card:first-child { grid-column: 1 / -1; }
+.pf-card:first-child img { aspect-ratio: 2.1; object-position: center 35%; }
 .pf-card { display: block; text-decoration: none; color: inherit; }
 .pf-card img { aspect-ratio: 1.2; transition: filter .3s; }
 .pf-card:hover img { filter: brightness(.94); }
@@ -36,4 +39,5 @@
   #site-nav a:not(.nav-contact), .footer nav a { display: inline-block; padding-block: .7rem; }
   .steps-list { grid-template-columns: 1fr; }
   .pf-grid { grid-template-columns: 1fr; }
+  .pf-card:first-child img { aspect-ratio: 1.2; }
 }
