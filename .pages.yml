@@ -9,8 +9,7 @@ content:
     path: tresci/start.yml
     fields:
       - { name: nadtytul, label: Mały napis nad hasłem, type: string }
-      - { name: tytul, label: Hasło (pierwsza linia), type: string, required: true }
-      - { name: tytul_kursywa, label: Hasło (druga linia, kursywą), type: string }
+      - { name: tytul, label: Hasło, type: string, required: true, description: "Fragment w *gwiazdkach* będzie pochylony, w kolorze i w drugiej linii, np. Sztuka *czucia.*" }
       - { name: podtytul, label: Zdanie pod hasłem, type: text }
       - name: zdjecie
         label: Duże zdjęcie
@@ -18,9 +17,8 @@ content:
         options: { media: strona }
       - { name: zdjecie_opis, label: Co widać na zdjęciu, type: string, description: Krótki opis dla osób niewidomych i Google. }
       - { name: zdjecie_podpis, label: Podpis pod zdjęciem, type: string, description: Zostaw puste, żeby nie było podpisu. }
-      - { name: sesja_tytul, label: "Sekcja „Jak to wygląda”: tytuł", type: string }
-      - { name: sesja_tytul_kursywa, label: "Sekcja „Jak to wygląda”: tytuł (kursywą)", type: string }
-      - { name: sesja_wstep, label: "Sekcja „Jak to wygląda”: wstęp", type: text }
+      - { name: sesja_tytul, label: Tytuł sekcji o przebiegu sesji, type: string, description: "Fragment w *gwiazdkach* będzie pochylony i w kolorze, np. Cześć, jestem *Kamila.*" }
+      - { name: sesja_wstep, label: Wstęp do kroków sesji, type: text }
       - name: kroki
         label: Kroki sesji
         type: object
@@ -28,16 +26,14 @@ content:
         fields:
           - { name: tytul, label: Nazwa kroku, type: string }
           - { name: tekst, label: Opis, type: text }
-      - { name: zaproszenie_tytul, label: "Zaproszenie na dole: tytuł", type: string }
-      - { name: zaproszenie_tytul_kursywa, label: "Zaproszenie na dole: tytuł (kursywą)", type: string }
-      - { name: zaproszenie_tekst, label: "Zaproszenie na dole: tekst", type: text, description: Pusta linia zaczyna nowy akapit. }
+      - { name: zaproszenie_tytul, label: Tytuł zaproszenia na dole strony, type: string, description: "Fragment w *gwiazdkach* będzie pochylony i w kolorze, np. Cześć, jestem *Kamila.*" }
+      - { name: zaproszenie_tekst, label: Tekst zaproszenia, type: text, description: Pusta linia zaczyna nowy akapit. }
   - name: o-mnie
     label: O mnie
     type: file
     path: tresci/o-mnie.yml
     fields:
-      - { name: tytul, label: Tytuł, type: string, required: true }
-      - { name: tytul_kursywa, label: Tytuł (dalsza część, kursywą), type: string }
+      - { name: tytul, label: Tytuł, type: string, required: true, description: "Fragment w *gwiazdkach* będzie pochylony i w kolorze, np. Cześć, jestem *Kamila.*" }
       - { name: tekst, label: Tekst o mnie, type: text, description: Pusta linia zaczyna nowy akapit. }
       - name: zdjecie
         label: Zdjęcie
@@ -70,8 +66,7 @@ content:
     path: tresci/kontakt.yml
     fields:
       - { name: nadtytul, label: Mały napis nad tytułem, type: string }
-      - { name: tytul, label: Tytuł, type: string }
-      - { name: tytul_kursywa, label: Tytuł (dalsza część, kursywą), type: string }
+      - { name: tytul, label: Tytuł, type: string, description: "Fragment w *gwiazdkach* będzie pochylony i w kolorze, np. Cześć, jestem *Kamila.*" }
       - { name: tekst, label: Tekst, type: text, description: Pusta linia zaczyna nowy akapit. }
       - { name: instagram, label: Konto na Instagramie, type: string, description: "Sama nazwa, bez @. Zostaw puste, żeby ukryć link." }
   - name: stopka

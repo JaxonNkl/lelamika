@@ -1,5 +1,4 @@
-tytul: Cześć, jestem
-tytul_kursywa: Kamila.
+tytul: Cześć, jestem *Kamila.*
 tekst: |-
   Fotografuję w Jeleniej Górze: w studiu Ścianka, w plenerze albo u Was w domu.
 
@@ -17,4 +16,4 @@ pytania:
 - pytanie: Czy możemy omówić prywatność zdjęć?
   odpowiedz: Tak. Przed sesją warto ustalić, które zdjęcia mają pozostać prywatne i czy cokolwiek może trafić do portfolio.
 - pytanie: Jak zapytać o termin i miejsce?
-  odpowiedz: W formularzu kontaktowym wybierz kolekcję. Możesz też podać preferowany termin i miejscowość.
+  odpowiedz: W formularzu kontaktowym wybierz rodzaj sesji. Możesz też podać preferowany termin i miejscowość.

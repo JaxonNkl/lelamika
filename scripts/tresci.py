@@ -6,7 +6,8 @@ scripts/galerie.py, or by hand) renders each text block into the HTML between
 <!--t:name--> and <!--/t:name--> markers. It also prepares photos chosen for the page
 in zdjecia/strona (same rules as the galleries) and keeps the texts pointing at them.
 
-In long text fields an empty line starts a new paragraph.
+In long text fields an empty line starts a new paragraph. In titles, a *fragment in stars*
+becomes the italic accent; on the home page slogan it also starts the second line.
 """
 import html, re, sys
 from pathlib import Path
@@ -40,11 +41,24 @@ def src(path):
     return "./" + path.lstrip("./").lstrip("/")
 
 
-def title(plain, italic, i=0):
-    plain, italic = e(plain), e(italic)
-    if plain and italic:
-        return f'<span class="ln"><span style="--i:{i}">{plain} <em>{italic}</em></span></span>'
-    return f'<span class="ln"><span style="--i:{i}">{plain or f"<em>{italic}</em>"}</span></span>'
+def rich(s):
+    """Escape the text, then turn *fragments in stars* into the italic accent."""
+    return re.sub(r"\*(.+?)\*", r"<em>\1</em>", e(s))
+
+
+def title(text, i=0):
+    return f'<span class="ln"><span style="--i:{i}">{rich(text)}</span></span>'
+
+
+def hero_title(text):
+    """Home page slogan: the part in stars goes on its own second line, as in the design."""
+    m = re.search(r"\*(.+?)\*", str(text or ""))
+    if not m:
+        return title(text)
+    first = str(text)[:m.start()].strip()
+    second = str(text)[m.start():].strip()
+    lines = ([title(first, 0)] if first else []) + [title(second, 1 if first else 0)]
+    return "".join(lines)
 
 
 def figure(d, cls, extra):
@@ -58,9 +72,7 @@ def figure(d, cls, extra):
 
 def blocks(t):
     s, o, k, c, f = t["start"], t["o-mnie"], t["kolekcje"], t["kontakt"], t["stopka"]
-    hero_h1 = (f'<span class="ln"><span style="--i:0">{e(s.get("tytul"))}</span></span>'
-               + (f'<span class="ln"><span style="--i:1"><em>{e(s.get("tytul_kursywa"))}</em></span></span>'
-                  if s.get("tytul_kursywa") else ""))
+    hero_h1 = hero_title(s.get("tytul"))
     eyebrow = lambda v: f'<p class="eyebrow">{e(v)}</p>\n        ' if v else ""
     steps = "\n".join(f'        <li>\n          <h3>{e(x.get("tytul"))}</h3>\n          <p>{e(x.get("tekst"))}</p>\n        </li>'
                       for x in (s.get("kroki") or []))
@@ -76,14 +88,14 @@ def blocks(t):
                        f'<a class="text-link" href="./kontakt.html">Umów sesję</a></div>\n      </div>'
                        + figure(s, "hero-image", ' fetchpriority="high"')),
         "start-sesja": (f'<div class="section-intro">\n        <p class="eyebrow">Sesja</p>\n'
-                        f'        <h2 id="steps-title">{e(s.get("sesja_tytul"))} <em>{e(s.get("sesja_tytul_kursywa"))}</em></h2>\n'
+                        f'        <h2 id="steps-title">{rich(s.get("sesja_tytul"))}</h2>\n'
                         f'        {paragraphs(s.get("sesja_wstep"), "        ")}\n      </div>\n'
                         f'      <ol class="steps-list">\n{steps}\n      </ol>'),
         "start-zaproszenie": (f'<div>\n          <p class="eyebrow">Kontakt</p>\n'
-                              f'          <h2 id="invite-title">{e(s.get("zaproszenie_tytul"))} <em>{e(s.get("zaproszenie_tytul_kursywa"))}</em></h2>\n'
+                              f'          <h2 id="invite-title">{rich(s.get("zaproszenie_tytul"))}</h2>\n'
                               f'          {paragraphs(s.get("zaproszenie_tekst"), "          ")}\n        </div>'),
         "o-mnie": (f'<div>\n        <p class="eyebrow">O mnie</p>\n'
-                   f'        <h1 id="about-title">{title(o.get("tytul"), o.get("tytul_kursywa"))}</h1>\n'
+                   f'        <h1 id="about-title">{title(o.get("tytul"))}</h1>\n'
                    f'        {paragraphs(o.get("tekst"), "        ")}\n'
                    f'        <a class="text-link" href="./kontakt.html">Umów sesję</a>\n      </div>'
                    + figure(o, "", ' loading="lazy"')),
@@ -91,7 +103,7 @@ def blocks(t):
         "kolekcje-wstep": paragraphs(k.get("wstep"), "        "),
         "okolicznosciowe": paragraphs(k.get("okolicznosciowe"), "        "),
         "kontakt": (f'<p class="eyebrow">{e(c.get("nadtytul"))}</p>\n'
-                    f'          <h1 id="contact-title">{title(c.get("tytul"), c.get("tytul_kursywa"))}</h1>\n'
+                    f'          <h1 id="contact-title">{title(c.get("tytul"))}</h1>\n'
                     f'          {paragraphs(c.get("tekst"), "          ")}{insta_p}'),
         "stopka": paragraphs(f.get("tekst"), "    "),
     }
