@@ -1,7 +1,86 @@
-# Pages CMS (app.pagescms.org): a simple panel where Kamila manages the gallery photos
-# without a GitHub account. Each library is one collection folder in zdjecia/.
-# After an upload, delete or rename, the "Galerie zdjęć" GitHub Action prepares the photos,
-# rebuilds the galleries and publishes the site (see scripts/galerie.py).
+# Pages CMS (app.pagescms.org): a simple panel where Kamila edits the site without a GitHub account.
+# "content" = text forms saved to tresci/*.yml; "media" = photo libraries, one per gallery folder in zdjecia/.
+# After every save the "Galerie zdjęć" GitHub Action prepares photos, writes texts and galleries
+# into the pages and publishes the site (scripts/galerie.py, scripts/tresci.py).
+content:
+  - name: start
+    label: Strona główna
+    type: file
+    path: tresci/start.yml
+    fields:
+      - { name: nadtytul, label: Mały napis nad hasłem, type: string }
+      - { name: tytul, label: Hasło (pierwsza linia), type: string, required: true }
+      - { name: tytul_kursywa, label: Hasło (druga linia, kursywą), type: string }
+      - { name: podtytul, label: Zdanie pod hasłem, type: text }
+      - name: zdjecie
+        label: Duże zdjęcie
+        type: image
+        options: { media: strona }
+      - { name: zdjecie_opis, label: Co widać na zdjęciu, type: string, description: Krótki opis dla osób niewidomych i Google. }
+      - { name: zdjecie_podpis, label: Podpis pod zdjęciem, type: string, description: Zostaw puste, żeby nie było podpisu. }
+      - { name: sesja_tytul, label: "Sekcja „Jak to wygląda”: tytuł", type: string }
+      - { name: sesja_tytul_kursywa, label: "Sekcja „Jak to wygląda”: tytuł (kursywą)", type: string }
+      - { name: sesja_wstep, label: "Sekcja „Jak to wygląda”: wstęp", type: text }
+      - name: kroki
+        label: Kroki sesji
+        type: object
+        list: { min: 1, max: 4 }
+        fields:
+          - { name: tytul, label: Nazwa kroku, type: string }
+          - { name: tekst, label: Opis, type: text }
+      - { name: zaproszenie_tytul, label: "Zaproszenie na dole: tytuł", type: string }
+      - { name: zaproszenie_tytul_kursywa, label: "Zaproszenie na dole: tytuł (kursywą)", type: string }
+      - { name: zaproszenie_tekst, label: "Zaproszenie na dole: tekst", type: text, description: Pusta linia zaczyna nowy akapit. }
+  - name: o-mnie
+    label: O mnie
+    type: file
+    path: tresci/o-mnie.yml
+    fields:
+      - { name: tytul, label: Tytuł, type: string, required: true }
+      - { name: tytul_kursywa, label: Tytuł (dalsza część, kursywą), type: string }
+      - { name: tekst, label: Tekst o mnie, type: text, description: Pusta linia zaczyna nowy akapit. }
+      - name: zdjecie
+        label: Zdjęcie
+        type: image
+        options: { media: strona }
+      - { name: zdjecie_opis, label: Co widać na zdjęciu, type: string, description: Krótki opis dla osób niewidomych i Google. }
+      - { name: zdjecie_podpis, label: Podpis pod zdjęciem, type: string, description: Zostaw puste, żeby nie było podpisu. }
+      - name: pytania
+        label: Najczęstsze pytania
+        type: object
+        list: true
+        fields:
+          - { name: pytanie, label: Pytanie, type: string }
+          - { name: odpowiedz, label: Odpowiedź, type: text }
+  - name: kolekcje
+    label: Opisy kolekcji
+    type: file
+    path: tresci/kolekcje.yml
+    fields:
+      - { name: wstep, label: Wstęp na stronie Portfolio, type: text }
+      - { name: sensualna, label: Sesja sensualna, type: text, description: Opis na kafelku w Portfolio i w galerii. }
+      - { name: kobieca, label: Sesja kobieca, type: text }
+      - { name: wizerunkowa, label: Sesja wizerunkowa, type: text }
+      - { name: pary, label: Pary i przyjaciółki, type: text }
+      - { name: rodzina, label: Rodzina, type: text }
+      - { name: okolicznosciowe, label: Zdanie o sesjach okolicznościowych, type: text }
+  - name: kontakt
+    label: Kontakt
+    type: file
+    path: tresci/kontakt.yml
+    fields:
+      - { name: nadtytul, label: Mały napis nad tytułem, type: string }
+      - { name: tytul, label: Tytuł, type: string }
+      - { name: tytul_kursywa, label: Tytuł (dalsza część, kursywą), type: string }
+      - { name: tekst, label: Tekst, type: text, description: Pusta linia zaczyna nowy akapit. }
+      - { name: instagram, label: Konto na Instagramie, type: string, description: "Sama nazwa, bez @. Zostaw puste, żeby ukryć link." }
+  - name: stopka
+    label: Stopka
+    type: file
+    path: tresci/stopka.yml
+    fields:
+      - { name: tekst, label: Tekst w stopce, type: string, description: "Np. usuń „Prototyp strony” i „Zdjęcia poglądowe”, gdy strona będzie gotowa." }
+
 media:
   - name: sensualna
     label: Sesja sensualna
@@ -40,6 +119,14 @@ media:
     icon: Image01
     input: zdjecia/rodzina
     output: /zdjecia/rodzina
+    extensions: [jpg, jpeg, png, webp, heic, heif]
+    rename: safe
+    maxsize: 25MB
+  - name: strona
+    label: Zdjęcia strony (start, o mnie)
+    icon: Image01
+    input: zdjecia/strona
+    output: /zdjecia/strona
     extensions: [jpg, jpeg, png, webp, heic, heif]
     rename: safe
     maxsize: 25MB

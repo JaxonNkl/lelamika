@@ -1,12 +1,12 @@
-# Runs after photos are added to or removed from zdjecia/ on main:
-# prepares them for the web, rebuilds the galleries and covers, commits the result
-# and asks GitHub Pages to publish it.
+# Runs after photos in zdjecia/ or texts in tresci/ change on main (from GitHub or the Pages CMS panel):
+# prepares photos for the web, rebuilds the galleries and covers, writes the texts into the pages,
+# commits the result and asks GitHub Pages to publish it.
 name: Galerie zdjęć
 
 on:
   push:
     branches: [main]
-    paths: ["zdjecia/**"]
+    paths: ["zdjecia/**", "tresci/**"]
   workflow_dispatch:
 
 permissions:
@@ -28,17 +28,20 @@ jobs:
           python-version: "3.12"
 
       - name: Narzędzia do zdjęć
-        run: pip install pillow pillow-heif
+        run: pip install pillow pillow-heif pyyaml
 
       - name: Przygotuj zdjęcia i galerie
         run: python scripts/galerie.py
+
+      - name: Wpisz teksty w strony
+        run: python scripts/tresci.py
 
       - name: Zapisz zmiany
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A zdjecia ./*.html
+          git add -A zdjecia tresci ./*.html
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
