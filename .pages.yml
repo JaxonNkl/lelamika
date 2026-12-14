@@ -1,0 +1,45 @@
+# Pages CMS (app.pagescms.org): a simple panel where Kamila manages the gallery photos
+# without a GitHub account. Each library is one collection folder in zdjecia/.
+# After an upload, delete or rename, the "Galerie zdjęć" GitHub Action prepares the photos,
+# rebuilds the galleries and publishes the site (see scripts/galerie.py).
+media:
+  - name: sensualna
+    label: Sesja sensualna
+    icon: Image01
+    input: zdjecia/sensualna
+    output: /zdjecia/sensualna
+    extensions: [jpg, jpeg, png, webp, heic, heif]
+    rename: safe
+    maxsize: 25MB
+  - name: kobieca
+    label: Sesja kobieca
+    icon: Image01
+    input: zdjecia/kobieca
+    output: /zdjecia/kobieca
+    extensions: [jpg, jpeg, png, webp, heic, heif]
+    rename: safe
+    maxsize: 25MB
+  - name: wizerunkowa
+    label: Sesja wizerunkowa
+    icon: Image01
+    input: zdjecia/wizerunkowa
+    output: /zdjecia/wizerunkowa
+    extensions: [jpg, jpeg, png, webp, heic, heif]
+    rename: safe
+    maxsize: 25MB
+  - name: pary
+    label: Pary i przyjaciółki
+    icon: Image01
+    input: zdjecia/pary
+    output: /zdjecia/pary
+    extensions: [jpg, jpeg, png, webp, heic, heif]
+    rename: safe
+    maxsize: 25MB
+  - name: rodzina
+    label: Rodzina
+    icon: Image01
+    input: zdjecia/rodzina
+    output: /zdjecia/rodzina
+    extensions: [jpg, jpeg, png, webp, heic, heif]
+    rename: safe
+    maxsize: 25MB
