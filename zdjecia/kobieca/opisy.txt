@@ -1,0 +1,7 @@
+# Opisy zdjęć (nieobowiązkowe): nazwa-pliku.jpg = opis tego, co widać na zdjęciu
+lelamika-studio-01.jpg = Kobieta w czerwonej marynarce pozuje przy świątecznym wieńcu
+lelamika-studio-03.jpg = Roześmiana kobieta w białych rękawiczkach i z bombkami we włosach
+lelamika-studio-04.jpg = Kobieta w czerwonej marynarce przy świątecznym wieńcu, ujęcie z boku
+lelamika-studio-05.jpg = Kobieta w czarnej marynarce stoi przy świątecznym wieńcu
+lelamika-studio-06.jpg = Uśmiechnięta kobieta w białych rękawiczkach z bombkami we włosach
+okladka-studio-02.jpg = Kobieta w czarnej marynarce kuca przy świątecznym wieńcu

@@ -1,0 +1,12 @@
+# Opisy zdjęć (nieobowiązkowe): nazwa-pliku.jpg = opis tego, co widać na zdjęciu
+lelamika-para-01.jpg = Para przytula się w zimowym lesie, czarno-białe ujęcie
+lelamika-para-02.jpg = Para patrzy sobie w oczy przy brzozie
+lelamika-para-03.jpg = Para niemal całuje się na tle zimowego lasu
+lelamika-para-04.jpg = Kobieta zdmuchuje śnieg z dłoni w stronę partnera
+lelamika-para-05.jpg = Partner przechyla roześmianą partnerkę w tańcu na śniegu
+lelamika-para-07.jpg = Pocałunek pary w zbliżeniu
+lelamika-para-08.jpg = Roześmiana para w zbliżeniu, czarno-białe ujęcie
+lelamika-para-09.jpg = Para trzyma się za ręce na tle świerków
+lelamika-para-10.jpg = Kobieta obejmuje partnera od przodu na zaśnieżonej łące
+lelamika-para-11.jpg = Para przytula się pod kocem na skraju lasu
+okladka-para-06.jpg = Para przytulona pod wspólnym kocem, czarno-białe ujęcie

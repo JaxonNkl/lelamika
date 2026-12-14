@@ -1,0 +1,56 @@
+# Runs after photos are added to or removed from zdjecia/ on main:
+# prepares them for the web, rebuilds the galleries and covers, commits the result
+# and asks GitHub Pages to publish it.
+name: Galerie zdjęć
+
+on:
+  push:
+    branches: [main]
+    paths: ["zdjecia/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: galerie
+  cancel-in-progress: false
+
+jobs:
+  galerie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Narzędzia do zdjęć
+        run: pip install pillow pillow-heif
+
+      - name: Przygotuj zdjęcia i galerie
+        run: python scripts/galerie.py
+
+      - name: Zapisz zmiany
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A zdjecia ./*.html
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Galerie: aktualizacja zdjęć"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with the workflow's own token does not start a Pages build by itself.
+      - name: Opublikuj stronę
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
